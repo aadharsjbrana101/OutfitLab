@@ -1,7 +1,7 @@
 import "dotenv/config";
 import pg from "pg";
 
-const { Pool } = pg;
+const { Pool, Client } = pg;
 
 const DB_NAME = process.env.DB_NAME || "outfitlab_db";
 
@@ -17,5 +17,33 @@ const pool = new Pool({ ...serverConfig, database: DB_NAME });
 pool.on("error", (err) => {
   console.error("Unexpected database error", err);
 });
+
+export async function ensureDatabase() {
+  if (!/^[A-Za-z0-9_]+$/.test(DB_NAME ?? "")) {
+    throw new Error("DB_NAME must contain only letters, numbers, and underscores");
+  }
+
+  const client = new Client({ ...serverConfig, database: "postgres" });
+  await client.connect();
+
+  try {
+    const result = await client.query(
+      "SELECT 1 FROM pg_database WHERE datname = $1",
+      [DB_NAME]
+    );
+
+    if (result.rowCount === 0) {
+      await client.query(`CREATE DATABASE ${DB_NAME}`);
+      console.log(`Database ${DB_NAME} created`);
+    }
+  } finally {
+    await client.end();
+  }
+}
+
+export async function testConnection() {
+  const result = await pool.query("SELECT NOW() AS now");
+  console.log("PostgreSQL connected successfully at", result.rows[0].now);
+}
 
 export default pool;
