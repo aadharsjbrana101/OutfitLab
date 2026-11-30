@@ -41,3 +41,28 @@ export async function seedClothing() {
     );
   }
 }
+
+export async function findAll({ category, search } = {}) {
+  const conditions = [];
+  const values = [];
+
+  if (typeof category === "string" && category.trim() && category.trim().toLowerCase() !== "all") {
+    values.push(category.trim().toLowerCase());
+    conditions.push(`LOWER(category) = $${values.length}`);
+  }
+
+  if (typeof search === "string" && search.trim()) {
+    values.push(`%${search.trim().toLowerCase()}%`);
+    conditions.push(
+      `(LOWER(name) LIKE $${values.length} OR LOWER(color) LIKE $${values.length} OR LOWER(style) LIKE $${values.length})`
+    );
+  }
+
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+  const result = await pool.query(
+    `SELECT * FROM clothing_items ${where} ORDER BY id DESC`,
+    values
+  );
+
+  return result.rows;
+}
