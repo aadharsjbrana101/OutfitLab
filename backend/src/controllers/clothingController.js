@@ -42,3 +42,32 @@ export async function createClothing(req, res) {
     data: item,
   });
 }
+
+export async function updateClothing(req, res) {
+  const id = parseId(req.params.id);
+  const error = validateClothing(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+  const item = await Clothing.update(id, req.body);
+  if (!item) {
+    throw new AppError("Clothing item not found", 404);
+  }
+  res.json({
+    success: true,
+    message: "Clothing item updated successfully",
+    data: item,
+  });
+}
+
+export async function deleteClothing(req, res) {
+  const item = await Clothing.remove(parseId(req.params.id));
+  if (!item) {
+    throw new AppError("Clothing item not found", 404);
+  }
+  res.json({
+    success: true,
+    message: "Clothing item deleted successfully",
+    data: item,
+  });
+}
