@@ -1,4 +1,5 @@
 import { AppError } from "../utils/AppError.js";
+import { validateClothing } from "../utils/validator.js";
 import * as Clothing from "../models/clothingModel.js";
 
 function parseId(value) {
@@ -15,5 +16,29 @@ export async function getClothing(req, res) {
   res.json({
     success: true,
     data: items,
+  });
+}
+
+export async function getClothingById(req, res) {
+  const item = await Clothing.findById(parseId(req.params.id));
+  if (!item) {
+    throw new AppError("Clothing item not found", 404);
+  }
+  res.json({
+    success: true,
+    data: item,
+  });
+}
+
+export async function createClothing(req, res) {
+  const error = validateClothing(req.body);
+  if (error) {
+    throw new AppError(error, 400);
+  }
+  const item = await Clothing.create(req.body);
+  res.status(201).json({
+    success: true,
+    message: "Clothing item added successfully",
+    data: item,
   });
 }
