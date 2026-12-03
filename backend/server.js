@@ -1,6 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import clothingRoutes from "./src/routes/clothingRoutes.js";
+import { initDb } from "./src/config/initDb.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -29,6 +31,18 @@ app.get("/api/about", (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`OutfitLab server running on port ${PORT}`);
-});
+app.use("/api/clothing", clothingRoutes);
+
+async function startServer() {
+  try {
+    await initDb();
+    app.listen(PORT, () => {
+      console.log(`OutfitLab server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server could not start:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
