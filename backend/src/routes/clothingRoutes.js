@@ -6,13 +6,14 @@ import {
   updateClothing,
   deleteClothing,
 } from "../controllers/clothingController.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
 
 const router = Router();
 
-router.get("/", getClothing);
-router.get("/:id", getClothingById);
-router.post("/", createClothing);
-router.put("/:id", updateClothing);
-router.delete("/:id", deleteClothing);
+router.get("/", asyncHandler(getClothing));
+router.get("/:id", asyncHandler(getClothingById));
+router.post("/", asyncHandler(createClothing));
+router.put("/:id", asyncHandler(updateClothing));
+router.delete("/:id", asyncHandler(deleteClothing));
 
 export default router;
