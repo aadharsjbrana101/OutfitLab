@@ -35,7 +35,14 @@ export async function createClothing(req, res) {
   if (error) {
     throw new AppError(error, 400);
   }
-  const item = await Clothing.create(req.body);
+  const item = await Clothing.create({
+    ...req.body,
+    name: req.body.name.trim(),
+    category: req.body.category.trim(),
+    color: req.body.color?.trim(),
+    style: req.body.style?.trim(),
+    season: req.body.season?.trim(),
+  });
   res.status(201).json({
     success: true,
     message: "Clothing item added successfully",
@@ -49,7 +56,14 @@ export async function updateClothing(req, res) {
   if (error) {
     throw new AppError(error, 400);
   }
-  const item = await Clothing.update(id, req.body);
+  const item = await Clothing.update(id, {
+    ...req.body,
+    name: req.body.name.trim(),
+    category: req.body.category.trim(),
+    color: req.body.color?.trim(),
+    style: req.body.style?.trim(),
+    season: req.body.season?.trim(),
+  });
   if (!item) {
     throw new AppError("Clothing item not found", 404);
   }
