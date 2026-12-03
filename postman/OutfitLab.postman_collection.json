@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "OutfitLab API",
+    "description": "Postman collection for testing OutfitLab backend endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "About",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/about"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clothing",
+      "item": [
+        {
+          "name": "Get All Clothing",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clothing"
+          }
+        },
+        {
+          "name": "Get Clothing By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/clothing/1"
+          }
+        }
+      ]
+    }
+  ]
+}
