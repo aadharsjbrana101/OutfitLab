@@ -43,6 +43,41 @@
             "method": "GET",
             "url": "{{baseUrl}}/api/clothing/1"
           }
+        },
+        {
+          "name": "Create Clothing Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Navy Chinos\",\n  \"category\": \"Bottoms\",\n  \"color\": \"Navy\",\n  \"style\": \"Smart Casual\",\n  \"season\": \"All-Season\",\n  \"image_url\": \"\",\n  \"description\": \"Tailored navy chino trousers\"\n}"
+            },
+            "url": "{{baseUrl}}/api/clothing"
+          }
+        },
+        {
+          "name": "Update Clothing Item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Black Oversized T-Shirt\",\n  \"category\": \"Tops\",\n  \"color\": \"Black\",\n  \"style\": \"Streetwear\",\n  \"season\": \"Summer\",\n  \"image_url\": \"\",\n  \"description\": \"Updated black oversized t-shirt\"\n}"
+            },
+            "url": "{{baseUrl}}/api/clothing/1"
+          }
+        },
+        {
+          "name": "Delete Clothing Item",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/clothing/1"
+          }
         }
       ]
     }
