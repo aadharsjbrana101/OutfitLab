@@ -12,3 +12,9 @@ OutfitLab is a full-stack responsive web application built with Node.js, Express
 2. Install dependencies with `npm install`.
 3. Run `npm run dev` to start the Express server on port `8000` and initialize PostgreSQL tables.
 4. Import `postman/OutfitLab.postman_collection.json` in Postman to test `/api/health` and `/api/clothing`.
+
+## Sprint 2 Setup (Middleware & Frontend)
+1. Backend middleware added in `backend/src/middleware/` (`logger.js`, `notFound.js`, `errorHandler.js`).
+2. Navigate to `frontend/`, copy `.env.example` to `.env`, and run `npm install`.
+3. Run `npm run dev` to launch the React + Vite frontend on `http://localhost:5173`.
+4. Available routes: `/`, `/login`, `/register`, `/terms`.
