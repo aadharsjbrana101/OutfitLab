@@ -2,6 +2,9 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import clothingRoutes from "./src/routes/clothingRoutes.js";
+import { logger } from "./src/middleware/logger.js";
+import { notFound } from "./src/middleware/notFound.js";
+import { errorHandler } from "./src/middleware/errorHandler.js";
 import { initDb } from "./src/config/initDb.js";
 
 const app = express();
@@ -9,6 +12,7 @@ const PORT = process.env.PORT || 8000;
 
 app.use(cors());
 app.use(express.json());
+app.use(logger);
 
 app.get("/", (req, res) => {
   res.status(200).json({
@@ -32,6 +36,9 @@ app.get("/api/about", (req, res) => {
 });
 
 app.use("/api/clothing", clothingRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
 
 async function startServer() {
   try {
