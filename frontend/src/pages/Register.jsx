@@ -1,12 +1,16 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import Alert from "../components/ui/Alert";
 import { validateRegister } from "../utils/validators";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Register() {
+  const { register } = useAuth();
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -15,24 +19,38 @@ export default function Register() {
   });
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [serverError, setServerError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   function handleChange(e) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const errors = validateRegister(formData);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
+
     if (!acceptedTerms) {
-      setError("Please accept the Terms and Conditions.");
+      setServerError("Please accept the Terms and Conditions.");
       return;
     }
-    setError("");
-    setNotice("Registration UI validated. Backend connection completes in Sprint 3.");
+
+    try {
+      setServerError("");
+      setLoading(true);
+      await register({
+        name: formData.name.trim(),
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
+      });
+      navigate("/dashboard", { replace: true });
+    } catch (err) {
+      setServerError(err.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -91,10 +109,9 @@ export default function Register() {
             </Link>
           </span>
         </label>
-        <Alert>{error}</Alert>
-        <Alert type="info">{notice}</Alert>
-        <Button type="submit" className="w-full py-3">
-          Sign Up
+        <Alert>{serverError}</Alert>
+        <Button type="submit" disabled={loading} className="w-full py-3">
+          {loading ? "Creating account..." : "Sign Up"}
         </Button>
       </form>
       <p className="mt-6 text-center text-sm text-gray-400">
