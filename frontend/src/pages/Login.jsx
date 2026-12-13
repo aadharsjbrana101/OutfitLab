@@ -1,26 +1,46 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import Alert from "../components/ui/Alert";
 import { validateLogin } from "../utils/validators";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [fieldErrors, setFieldErrors] = useState({});
-  const [notice, setNotice] = useState("");
+  const [serverError, setServerError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   function handleChange(e) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const errors = validateLogin(formData);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
-    setNotice("Login UI validated. Backend authentication connects in Sprint 3.");
+
+    try {
+      setServerError("");
+      setLoading(true);
+      await login({
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
+      });
+      const destination = location.state?.from?.pathname || "/dashboard";
+      navigate(destination, { replace: true });
+    } catch (err) {
+      setServerError(err.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -46,9 +66,9 @@ export default function Login() {
           onChange={handleChange}
           error={fieldErrors.password}
         />
-        <Alert type="info">{notice}</Alert>
-        <Button type="submit" className="w-full py-3">
-          Login
+        <Alert>{serverError}</Alert>
+        <Button type="submit" disabled={loading} className="w-full py-3">
+          {loading ? "Signing in..." : "Login"}
         </Button>
       </form>
       <p className="mt-6 text-center text-sm text-gray-400">
