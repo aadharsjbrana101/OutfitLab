@@ -18,3 +18,8 @@ OutfitLab is a full-stack responsive web application built with Node.js, Express
 2. Navigate to `frontend/`, copy `.env.example` to `.env`, and run `npm install`.
 3. Run `npm run dev` to launch the React + Vite frontend on `http://localhost:5173`.
 4. Available routes: `/`, `/login`, `/register`, `/terms`.
+
+## Sprint 3 Setup (Authentication & Dashboard)
+1. Configure `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `backend/.env`.
+2. Backend exposes `/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, and `/api/auth/me` using HTTP-only JWT cookies and Bearer token support.
+3. Frontend `/dashboard` displays the authenticated user's name, role, and `created_at` timestamp.
