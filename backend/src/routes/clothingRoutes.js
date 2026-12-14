@@ -6,9 +6,12 @@ import {
   updateClothing,
   deleteClothing,
 } from "../controllers/clothingController.js";
+import { protect } from "../middleware/authMiddleware.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
 const router = Router();
+
+router.use(asyncHandler(protect));
 
 router.get("/", asyncHandler(getClothing));
 router.get("/:id", asyncHandler(getClothingById));
