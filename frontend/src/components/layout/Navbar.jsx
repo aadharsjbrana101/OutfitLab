@@ -12,7 +12,7 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const { user, logout } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
   function closeMenu() {
@@ -45,13 +45,20 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
           {user ? (
             <>
-              <span className="text-sm text-gray-400">Hi, {user.name}</span>
               <Button as={Link} to="/dashboard" variant="ghost">
                 Dashboard
               </Button>
+              <Button as={Link} to="/wardrobe" variant="ghost">
+                Wardrobe
+              </Button>
+              {isAdmin && (
+                <Button as={Link} to="/admin" variant="ghost">
+                  Admin
+                </Button>
+              )}
               <Button variant="outline" onClick={handleLogout}>
                 Log out
               </Button>
@@ -96,6 +103,14 @@ export default function Navbar() {
                 <Button as={Link} to="/dashboard" variant="outline" onClick={closeMenu}>
                   Dashboard
                 </Button>
+                <Button as={Link} to="/wardrobe" variant="outline" onClick={closeMenu}>
+                  Wardrobe
+                </Button>
+                {isAdmin && (
+                  <Button as={Link} to="/admin" variant="outline" onClick={closeMenu}>
+                    Admin
+                  </Button>
+                )}
                 <Button onClick={handleLogout}>Log out</Button>
               </>
             ) : (
