@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import Input from "../components/ui/Input";
+import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
 import Alert from "../components/ui/Alert";
 import { validateRegister } from "../utils/validators";
@@ -75,20 +76,18 @@ export default function Register() {
           onChange={handleChange}
           error={fieldErrors.email}
         />
-        <Input
+        <PasswordInput
           id="reg-password"
           label="Password"
-          type="password"
           name="password"
           placeholder="At least 8 characters"
           value={formData.password}
           onChange={handleChange}
           error={fieldErrors.password}
         />
-        <Input
+        <PasswordInput
           id="reg-confirm"
           label="Confirm Password"
-          type="password"
           name="confirmPassword"
           placeholder="Confirm your password"
           value={formData.confirmPassword}
