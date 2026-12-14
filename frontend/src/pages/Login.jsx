@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import Input from "../components/ui/Input";
+import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
 import Alert from "../components/ui/Alert";
 import { validateLogin } from "../utils/validators";
@@ -56,10 +57,9 @@ export default function Login() {
           onChange={handleChange}
           error={fieldErrors.email}
         />
-        <Input
+        <PasswordInput
           id="login-password"
           label="Password"
-          type="password"
           name="password"
           placeholder="Enter your password"
           value={formData.password}
