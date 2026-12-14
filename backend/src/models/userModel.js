@@ -56,3 +56,54 @@ export async function upsertAdmin(name, email, passwordHash) {
     [name, email, passwordHash]
   );
 }
+
+export async function findAllUsers({ search, role, status } = {}) {
+  const conditions = [];
+  const values = [];
+
+  if (typeof role === "string" && role.trim() && role !== "all") {
+    values.push(role.trim().toLowerCase());
+    conditions.push(`LOWER(role) = $${values.length}`);
+  }
+
+  if (typeof status === "string" && status.trim() && status !== "all") {
+    values.push(status.trim().toLowerCase());
+    conditions.push(`LOWER(status) = $${values.length}`);
+  }
+
+  if (typeof search === "string" && search.trim()) {
+    values.push(`%${search.trim().toLowerCase()}%`);
+    conditions.push(
+      `(LOWER(name) LIKE $${values.length} OR LOWER(email) LIKE $${values.length} OR CAST(id AS TEXT) LIKE $${values.length})`
+    );
+  }
+
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+  const result = await pool.query(
+    `SELECT ${PUBLIC_COLUMNS} FROM users ${where} ORDER BY id DESC`,
+    values
+  );
+  return result.rows;
+}
+
+export async function updateUserByAdmin(id, { name, email, role, status }) {
+  const result = await pool.query(
+    `UPDATE users
+     SET name = COALESCE($1, name),
+         email = COALESCE($2, email),
+         role = COALESCE($3, role),
+         status = COALESCE($4, status)
+     WHERE id = $5
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [name ?? null, email ?? null, role ?? null, status ?? null, id]
+  );
+  return result.rows[0];
+}
+
+export async function removeUserById(id) {
+  const result = await pool.query(
+    `DELETE FROM users WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
+    [id]
+  );
+  return result.rows[0];
+}

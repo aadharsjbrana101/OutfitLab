@@ -2,8 +2,11 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import clothingRoutes from "./src/routes/clothingRoutes.js";
 import authRoutes from "./src/routes/authRoutes.js";
+import clothingRoutes from "./src/routes/clothingRoutes.js";
+import categoryRoutes from "./src/routes/categoryRoutes.js";
+import outfitRoutes from "./src/routes/outfitRoutes.js";
+import userRoutes from "./src/routes/userRoutes.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
@@ -18,7 +21,7 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: "2mb" }));
 app.use(cookieParser());
 app.use(logger);
 
@@ -39,12 +42,15 @@ app.get("/api/health", (req, res) => {
 app.get("/api/about", (req, res) => {
   res.json({
     project: "OutfitLab",
-    version: "1.1.0",
+    version: "2.0.0",
   });
 });
 
 app.use("/api/auth", authRoutes);
 app.use("/api/clothing", clothingRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/outfits", outfitRoutes);
+app.use("/api/users", userRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

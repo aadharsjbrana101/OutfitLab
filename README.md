@@ -7,19 +7,46 @@ OutfitLab is a full-stack responsive web application built with Node.js, Express
 - **Institution:** Softwarica College of IT and E-Commerce · Coventry University
 - **Repository:** https://github.com/aadharsjbrana101/OutfitLab.git
 
-## Sprint 1 Setup (Backend)
-1. Navigate to `backend/` and copy `.env.example` to `.env`.
-2. Install dependencies with `npm install`.
-3. Run `npm run dev` to start the Express server on port `8000` and initialize PostgreSQL tables.
-4. Import `postman/OutfitLab.postman_collection.json` in Postman to test `/api/health` and `/api/clothing`.
+## Project Folder Structure
+```text
+OutfitLab/
+├── backend/
+│   ├── server.js
+│   ├── package.json
+│   ├── .env.example
+│   └── src/
+│       ├── config/        # db.js, initDb.js, seedAdmin.js
+│       ├── controllers/   # authController, clothingController, categoryController, outfitController, userController
+│       ├── middleware/    # authMiddleware (protect & authorize), logger, notFound, errorHandler
+│       ├── models/        # userModel, clothingModel, categoryModel, outfitModel
+│       ├── routes/        # authRoutes, clothingRoutes, categoryRoutes, outfitRoutes, userRoutes
+│       ├── scripts/       # showClothing.js, showUsers.js, resetUsers.js, resetDb.js
+│       └── utils/         # AppError, asyncHandler, outfitScorer, token, validator
+├── frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── api/           # client, auth, clothing, categories, outfits, users
+│       ├── components/    # auth, landing, layout (Navbar, Footer, Layout, AppShell), ui, wardrobe
+│       ├── context/       # AuthContext, AuthProvider
+│       ├── hooks/         # useAuth, useDebounce
+│       ├── pages/         # Home, Login, Register, Terms, Dashboard, Wardrobe, AddClothing, OutfitBuilder, OutfitAnalysis, Profile, AdminOverview, AdminCategories, AdminUsers, Forbidden, NotFound
+│       ├── routes/        # GuestRoute, ProtectedRoute, RoleRoute
+│       └── utils/         # validators
+└── postman/
+    └── OutfitLab.postman_collection.json
+```
 
-## Sprint 2 Setup (Middleware & Frontend)
-1. Backend middleware added in `backend/src/middleware/` (`logger.js`, `notFound.js`, `errorHandler.js`).
-2. Navigate to `frontend/`, copy `.env.example` to `.env`, and run `npm install`.
-3. Run `npm run dev` to launch the React + Vite frontend on `http://localhost:5173`.
-4. Available routes: `/`, `/login`, `/register`, `/terms`.
-
-## Sprint 3 Setup (Authentication & Dashboard)
-1. Configure `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `backend/.env`.
-2. Backend exposes `/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, and `/api/auth/me` using HTTP-only JWT cookies and Bearer token support.
-3. Frontend `/dashboard` displays the authenticated user's name, role, and `created_at` timestamp.
+## Sprint Setup & Running Locally
+1. **Backend (`backend/`):**
+   - Copy `backend/.env.example` to `backend/.env` and configure PostgreSQL credentials, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+   - Run `npm install` then `npm run dev` (starts on `http://localhost:8000` and auto-creates/seeds PostgreSQL tables in `outfitlab_db`).
+2. **Frontend (`frontend/`):**
+   - Copy `frontend/.env.example` to `frontend/.env`.
+   - Run `npm install` then `npm run dev` (starts on `http://localhost:5173`).
+3. **RBAC Roles:**
+   - **`user`**: Full personal wardrobe CRUD (`/wardrobe`), outfit builder (`/outfit-builder`), 5-factor outfit compatibility analysis (`/analysis`), and profile/dashboard.
+   - **`admin`**: All user capabilities plus `/admin` (Platform Overview), `/admin/categories` (Categories CRUD), `/admin/users` (User management, roles, and account status).
+4. **Postman Testing:**
+   - Import `postman/OutfitLab.postman_collection.json` to test Health, Auth, Clothing CRUD, Outfits & Scoring, Categories RBAC, and Admin Users RBAC endpoints.

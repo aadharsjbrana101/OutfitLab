@@ -1,11 +1,12 @@
 {
   "info": {
     "name": "OutfitLab API",
-    "description": "Postman collection for testing OutfitLab backend endpoints",
+    "description": "Complete Postman collection for OutfitLab (Sprint 1-4: Auth, Clothing CRUD, Categories RBAC, Outfits & Scoring, Admin Users RBAC)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:8000" }
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" }
   ],
   "item": [
     {
@@ -13,17 +14,11 @@
       "item": [
         {
           "name": "Health Check",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/health"
-          }
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
         },
         {
           "name": "About",
-          "request": {
-            "method": "GET",
-            "url": "{{baseUrl}}/api/about"
-          }
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/about" }
         }
       ]
     },
@@ -49,7 +44,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"maya@outfitlab.com\",\n  \"password\": \"Password123!\"\n}"
+              "raw": "{\n  \"email\": \"admin@outfitlab.com\",\n  \"password\": \"Admin@1234\"\n}"
             },
             "url": "{{baseUrl}}/api/auth/login"
           }
@@ -58,25 +53,24 @@
           "name": "Get Current User (Me)",
           "request": {
             "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": "{{baseUrl}}/api/auth/me"
           }
         },
         {
           "name": "Logout User",
-          "request": {
-            "method": "POST",
-            "url": "{{baseUrl}}/api/auth/logout"
-          }
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/logout" }
         }
       ]
     },
     {
-      "name": "Clothing",
+      "name": "Clothing CRUD",
       "item": [
         {
           "name": "Get All Clothing",
           "request": {
             "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": "{{baseUrl}}/api/clothing"
           }
         },
@@ -84,6 +78,7 @@
           "name": "Get Clothing By ID",
           "request": {
             "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": "{{baseUrl}}/api/clothing/1"
           }
         },
@@ -91,7 +86,10 @@
           "name": "Create Clothing Item",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Navy Chinos\",\n  \"category\": \"Bottoms\",\n  \"color\": \"Navy\",\n  \"style\": \"Smart Casual\",\n  \"season\": \"All-Season\",\n  \"image_url\": \"\",\n  \"description\": \"Tailored navy chino trousers\"\n}"
@@ -103,7 +101,10 @@
           "name": "Update Clothing Item",
           "request": {
             "method": "PUT",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Black Oversized T-Shirt\",\n  \"category\": \"Tops\",\n  \"color\": \"Black\",\n  \"style\": \"Streetwear\",\n  \"season\": \"Summer\",\n  \"image_url\": \"\",\n  \"description\": \"Updated black oversized t-shirt\"\n}"
@@ -115,7 +116,123 @@
           "name": "Delete Clothing Item",
           "request": {
             "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
             "url": "{{baseUrl}}/api/clothing/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Outfits & Analysis",
+      "item": [
+        {
+          "name": "Get Saved Outfits",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/outfits"
+          }
+        },
+        {
+          "name": "Analyze Outfit Preview",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemIds\": [1, 2, 3],\n  \"occasion\": \"Casual\",\n  \"weather\": \"Mild\"\n}"
+            },
+            "url": "{{baseUrl}}/api/outfits/analyze"
+          }
+        },
+        {
+          "name": "Create & Save Outfit",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Campus Casual Look\",\n  \"itemIds\": [1, 2, 3],\n  \"occasion\": \"College\",\n  \"weather\": \"Mild\"\n}"
+            },
+            "url": "{{baseUrl}}/api/outfits"
+          }
+        },
+        {
+          "name": "Delete Outfit",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/outfits/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories (Admin RBAC)",
+      "item": [
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/categories"
+          }
+        },
+        {
+          "name": "Create Category (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Footwear\",\n  \"description\": \"Sneakers, boots, and formal shoes\",\n  \"status\": \"active\"\n}"
+            },
+            "url": "{{baseUrl}}/api/categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users (Admin RBAC)",
+      "item": [
+        {
+          "name": "Admin Overview Metrics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/users/overview"
+          }
+        },
+        {
+          "name": "Get All Users (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Update User Role/Status (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"user\",\n  \"status\": \"active\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users/2"
           }
         }
       ]

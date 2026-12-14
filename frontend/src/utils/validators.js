@@ -33,3 +33,33 @@ export function validateRegister({ name, email, password, confirmPassword }) {
   }
   return errors;
 }
+
+export function validateClothing({ name, category }) {
+  const errors = {};
+  if (!name || name.trim().length < 2) {
+    errors.name = "Clothing name must be at least 2 characters";
+  }
+  if (!category || category.trim().length < 2) {
+    errors.category = "Please choose a category";
+  }
+  return errors;
+}
+
+export function validateCategory({ name }) {
+  const errors = {};
+  if (!name || name.trim().length < 2) {
+    errors.name = "Category name must be at least 2 characters";
+  }
+  return errors;
+}
+
+export function validateOutfit({ name, itemIds }) {
+  const errors = {};
+  if (!name || name.trim().length < 2) {
+    errors.name = "Outfit name must be at least 2 characters";
+  }
+  if (!Array.isArray(itemIds) || itemIds.length === 0) {
+    errors.items = "Select at least one clothing item";
+  }
+  return errors;
+}
