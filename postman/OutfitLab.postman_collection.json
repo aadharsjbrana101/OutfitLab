@@ -28,6 +28,49 @@
       ]
     },
     {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maya Sharma\",\n  \"email\": \"maya@outfitlab.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"maya@outfitlab.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User (Me)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
       "name": "Clothing",
       "item": [
         {
@@ -48,9 +91,7 @@
           "name": "Create Clothing Item",
           "request": {
             "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Navy Chinos\",\n  \"category\": \"Bottoms\",\n  \"color\": \"Navy\",\n  \"style\": \"Smart Casual\",\n  \"season\": \"All-Season\",\n  \"image_url\": \"\",\n  \"description\": \"Tailored navy chino trousers\"\n}"
@@ -62,9 +103,7 @@
           "name": "Update Clothing Item",
           "request": {
             "method": "PUT",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Black Oversized T-Shirt\",\n  \"category\": \"Tops\",\n  \"color\": \"Black\",\n  \"style\": \"Streetwear\",\n  \"season\": \"Summer\",\n  \"image_url\": \"\",\n  \"description\": \"Updated black oversized t-shirt\"\n}"
