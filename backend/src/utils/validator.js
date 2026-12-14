@@ -53,3 +53,48 @@ export function validateClothing(body) {
   }
   return null;
 }
+
+export function validateCategory(body) {
+  const { name, status } = body ?? {};
+  if (typeof name !== "string" || name.trim().length < 2) {
+    return "Category name must be at least 2 characters";
+  }
+  if (status && !["active", "inactive"].includes(status)) {
+    return "Status must be active or inactive";
+  }
+  return null;
+}
+
+export function validateOutfit(body) {
+  const { name, itemIds, occasion, weather } = body ?? {};
+  if (typeof name !== "string" || name.trim().length < 2) {
+    return "Outfit name must be at least 2 characters";
+  }
+  if (!Array.isArray(itemIds) || itemIds.length === 0) {
+    return "Select at least one clothing item";
+  }
+  if (typeof occasion !== "string" || !occasion.trim()) {
+    return "Occasion is required";
+  }
+  if (typeof weather !== "string" || !weather.trim()) {
+    return "Weather condition is required";
+  }
+  return null;
+}
+
+export function validateUserUpdate(body) {
+  const { name, email, role, status } = body ?? {};
+  if (name !== undefined && (typeof name !== "string" || name.trim().length < 2)) {
+    return "Name must be at least 2 characters";
+  }
+  if (email !== undefined && (typeof email !== "string" || !EMAIL_REGEX.test(email.trim()))) {
+    return "Email is not valid";
+  }
+  if (role !== undefined && !["user", "admin"].includes(role)) {
+    return "Role must be user or admin";
+  }
+  if (status !== undefined && !["active", "inactive"].includes(status)) {
+    return "Status must be active or inactive";
+  }
+  return null;
+}
